@@ -294,9 +294,8 @@
     .region-detail-table.freeze-5 .freeze-col-4 { left: 288px; width: 96px; min-width: 96px; }
     .region-detail-table.freeze-5 .freeze-col-5 { left: 384px; width: 112px; min-width: 112px; box-shadow: 1px 0 0 #d9e3ec; }
     .campaign-detail-table .freeze-col-1 { left: 0; width: 230px; min-width: 230px; }
-    .campaign-detail-table .freeze-col-2 { left: 230px; width: 88px; min-width: 88px; }
-    .campaign-detail-table .freeze-col-3 { left: 318px; width: 96px; min-width: 96px; }
-    .campaign-detail-table .freeze-col-4 { left: 414px; width: 96px; min-width: 96px; box-shadow: 1px 0 0 #d9e3ec; }
+    .campaign-detail-table .freeze-col-2 { left: 230px; width: 96px; min-width: 96px; }
+    .campaign-detail-table .freeze-col-3 { left: 326px; width: 96px; min-width: 96px; box-shadow: 1px 0 0 #d9e3ec; }
     .monthly-roi-table tbody .freeze-col-1,
     .monthly-roi-table tbody .freeze-col-2,
     .monthly-roi-table tbody .freeze-col-3 { background: #fff; }
@@ -986,9 +985,9 @@
       }
       const campaigns = Array.from(campaignGroups.values()).map(g => ({ '广告系列名称': g['广告系列名称'], '国家': g['国家'], '媒体类型': g['媒体类型'], ...aggregateRows(g.rows) })).sort((a, b) => (b['费用'] || 0) - (a['费用'] || 0));
       byId('campaignTable').className = 'detail-table campaign-detail-table';
-      byId('campaignTable').innerHTML = `<thead><tr><th class="freeze-col-1">广告系列</th><th class="freeze-col-2">国家</th><th class="freeze-col-3">渠道</th>${renderMetricHeaders('freeze-col-4')}</tr></thead><tbody>` + campaigns.map(r => {
+      byId('campaignTable').innerHTML = `<thead><tr><th class="freeze-col-1">广告系列</th><th class="freeze-col-2">渠道</th>${renderMetricHeaders('freeze-col-3')}</tr></thead><tbody>` + campaigns.map(r => {
         const prev = aggregateRows(previousCampaignGroups.get(`${r['广告系列名称']}||${r['国家']}||${r['媒体类型']}`) || []);
-        return `<tr>${rowCells([[r['广告系列名称'], 'campaign freeze-col-1'], [r['国家'], 'nowrap freeze-col-2'], [r['媒体类型'], 'nowrap freeze-col-3'], ...metricRowCells(r, prev, 'freeze-col-4')])}</tr>`;
+        return `<tr>${rowCells([[r['广告系列名称'], 'campaign freeze-col-1'], [r['媒体类型'], 'nowrap freeze-col-2'], ...metricRowCells(r, prev, 'freeze-col-3')])}</tr>`;
       }).join('') + `</tbody>`;
       byId('campaignCaption').textContent = `${sectionLabel(campaignFilters)} · 按费用排序`;
     }
