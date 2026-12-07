@@ -184,6 +184,8 @@ def load_spend():
     }
     items = []
     for row in rows[1:]:
+        if not row or all(value in (None, '') for value in row):
+            continue
         record = {header[i]: row[i] if i < len(row) else None for i in range(len(header))}
         channel = clean_text(record.get('渠道')) or '未知'
         items.append({
